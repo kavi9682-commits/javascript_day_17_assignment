@@ -1,0 +1,59 @@
+<!doctype html>
+<html>
+<head>
+<title> Assignment </title>
+<script>
+
+function Mechanic( car_ready )
+{
+
+console.log(" diagnosing the problem...will fix in an hour");
+
+
+promiseobj= new Promise(
+                        (resolve,reject) => 
+                                         {
+                                           let isDone=true;
+                                          if (isDone)
+                                          {
+                                           resolve("Fixed");
+                                           }
+                                          else
+                                           {
+                                            reject("Free service will be provided due to the delay");
+                                            }
+
+                                          }
+
+                         );
+
+promiseobj.then((msg)=>
+
+                        {
+                         console.log(msg);
+                         car_ready();
+ 			 }).catch((msg) => console.log(msg));
+
+}
+
+function carisready()
+{
+console.log("You can take delivery of the car");
+}
+
+function shop()
+{
+console.log("shopping...");
+}
+
+</script>
+</head>
+<body>
+<script>
+
+Mechanic(carisready);
+shop();
+
+</script>
+</body>
+</html>
